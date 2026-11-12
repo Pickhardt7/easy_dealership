@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -56,9 +58,11 @@ fun BotaoPrincipal(texto: String, onClick: () -> Unit) {
 fun Cabecalho(titulo: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Marinho)
+        colors = CardDefaults.cardColors(containerColor = Marinho),
+        shape = RoundedCornerShape(2.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.statusBarsPadding()
+            .padding(bottom = 20.dp, start = 10.dp)) {
             Text("Concessionária · Gestor", color = Color.White, fontSize = 13.sp)
             Text(titulo, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
@@ -73,7 +77,7 @@ fun StatusTag(status: String) {
             color = corDoStatus(status),
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
         )
     }
 }
@@ -84,7 +88,7 @@ fun CardContador(status: String, quantidade: Int, modifier: Modifier = Modifier)
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = fundoDoStatus(status))
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(20.dp)) {
             Text("$quantidade", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = corDoStatus(status))
             Text(status, fontSize = 12.sp, color = corDoStatus(status))
         }
