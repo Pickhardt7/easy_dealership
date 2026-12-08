@@ -55,3 +55,13 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
+
+val adbReverse = tasks.register<Exec>("adbReverse") {
+    executable = androidComponents.sdkComponents.adb.get().asFile.absolutePath
+    args("reverse", "tcp:8080", "tcp:8080")
+    isIgnoreExitValue = true
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(adbReverse)
+}

@@ -108,7 +108,7 @@ fun CadastroScreen(navController: NavController) {
                                 PatioRepository.salvarVeiculo(
                                     placa.trim(), modelo.trim(), cor.trim(), ano.trim(), vaga
                                 )
-                                // A tela anterior recarrega os dados ao reaparecer
+
                                 navController.popBackStack()
                             } catch (e: ApiException) {
                                 mensagem = Dados.tratarErro(e)

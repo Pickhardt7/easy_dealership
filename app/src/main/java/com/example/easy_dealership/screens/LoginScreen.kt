@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun LoginScreen(navController: NavController) {
     var email by rememberSaveable { mutableStateOf("") }
-    var senha by remember { mutableStateOf("") } // senha não é guardada no estado salvo
+    var senha by remember { mutableStateOf("") }
     var mensagem by remember { mutableStateOf<String?>(null) }
     var entrando by remember { mutableStateOf(false) }
     val escopo = rememberCoroutineScope()

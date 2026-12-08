@@ -76,7 +76,7 @@ fun DetalhesScreen(navController: NavController, id: String?) {
                     navController.popBackStack()
                 } else {
                     mensagem = resposta
-                    Dados.atualizar() // traz o novo status
+                    Dados.atualizar()
                 }
             } catch (e: ApiException) {
                 mensagem = Dados.tratarErro(e)
@@ -159,7 +159,6 @@ fun DetalhesScreen(navController: NavController, id: String?) {
                     item { Text(texto, fontSize = 13.sp, color = Color(0xFFB3261E)) }
                 }
                 item {
-                    // O botão depende do status que o servidor calculou
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         if (veiculo.status == STATUS_PENDENTE) {
                             Text("Tipo de serviço", fontWeight = FontWeight.Bold)
